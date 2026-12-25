@@ -5,8 +5,8 @@
 
 body {
   margin: 0;
-  background: #f5f6f8;
-  color: #172033;
+  background: #edf8ef;
+  color: #193c2c;
   font: 1rem/1.5 system-ui, sans-serif;
 }
 
@@ -16,8 +16,28 @@ main {
   padding: 1.5rem;
 }
 
+h1 {
+  margin: 0 0 1.5rem;
+  color: #15583a;
+  letter-spacing: -0.035em;
+}
+
+form, article, #details {
+  background: white;
+  border: 1px solid #b9d8c1;
+  padding: 1.25rem;
+}
+
 form, #message {
   max-width: 24rem;
+}
+
+form h2, form h3 {
+  margin-top: 0;
+}
+
+label, button {
+  font-weight: 600;
 }
 
 label, input {
@@ -27,7 +47,7 @@ label, input {
 input, button {
   padding: 0.6rem;
   font: inherit;
-  border: 1px solid #687386;
+  border: 1px solid #82a98d;
 }
 
 input {
@@ -39,11 +59,26 @@ button {
   background: white;
   color: inherit;
   cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
 }
 
 button[type="submit"] {
-  background: #193e72;
+  background: #206644;
   color: white;
+}
+
+button:enabled:hover {
+  background: #e0f3e5;
+  border-color: #427c55;
+}
+
+button[type="submit"]:enabled:hover {
+  background: #155536;
+}
+
+button:focus-visible, input:focus-visible {
+  outline: 2px solid #287449;
+  outline-offset: 2px;
 }
 
 button:disabled {
@@ -63,8 +98,8 @@ header h2 {
 }
 
 article {
-  border-top: 1px solid #aeb6c3;
-  padding: 1rem 0;
+  margin-bottom: 1rem;
+  border-left: 4px solid #80bb91;
 }
 
 article h3 {
@@ -88,7 +123,7 @@ article, #result {
 }
 
 input:read-only {
-  background: #e4e7ec;
+  background: #e1efe4;
 }
 
 article button + button {
@@ -96,10 +131,7 @@ article button + button {
 }
 
 #details {
-  padding: 1rem;
-  background: white;
-  border: 1px solid #aeb6c3;
-  margin-top: 1rem;
+  margin-bottom: 1rem;
 }
 
 #selected-url {
@@ -109,7 +141,8 @@ article button + button {
 
 #statistics > div {
   margin-top: 0.75rem;
-  background: #f5f6f8;
+  background: #edf8ef;
+  padding-top: 0.25rem;
 }
 
 .success-bar, .failure-bar {
@@ -125,7 +158,7 @@ article button + button {
   .monitor {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 2rem;
+    gap: 1rem 2rem;
     align-items: start;
   }
 
@@ -135,6 +168,7 @@ article button + button {
 
   article {
     grid-column: 1;
+    margin-bottom: 0;
   }
 
   #details {
