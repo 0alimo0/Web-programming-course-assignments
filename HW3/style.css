@@ -15,3 +15,38 @@ main {
   margin: auto;
   padding: 1.5rem;
 }
+
+form, #message {
+  max-width: 24rem;
+}
+
+label, input {
+  display: block;
+}
+
+input, button {
+  padding: 0.6rem;
+  font: inherit;
+  border: 1px solid #687386;
+}
+
+input {
+  width: 100%;
+  margin: 0.25rem 0 1rem;
+}
+
+button {
+  background: white;
+  color: inherit;
+  cursor: pointer;
+}
+
+button[type="submit"] {
+  background: #193e72;
+  color: white;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
