@@ -42,7 +42,18 @@
           <button id="cancel" type="button">Cancel</button>
         </form>
         <p id="result" role="status"></p>
-        <div id="websites"></div>
+        <div class="monitor">
+          <div id="websites"></div>
+          <section id="details" hidden>
+            <h2 id="selected-url"></h2>
+            <h3>Daily statistics</h3>
+            <label for="date">Date (UTC)</label>
+            <input id="date" type="date" required>
+            <div id="statistics" role="status"></div>
+            <h3>Alerts</h3>
+            <div id="alerts" role="status"></div>
+          </section>
+        </div>
       </section>
       <p id="message" role="status"></p>
     </main>

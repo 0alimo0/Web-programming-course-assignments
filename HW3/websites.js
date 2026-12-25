@@ -1,5 +1,7 @@
 import { request } from "./api.js"
 
+import { showDetails, closeDetails } from "./details.js"
+
 const list = document.querySelector("#websites")
 const result = document.querySelector("#result")
 const settings = document.querySelector("#settings")
@@ -13,6 +15,7 @@ let session = 0
 
 export function clearWebsites() {
   session++
+  closeDetails()
   list.replaceChildren()
   result.textContent = ""
   settings.hidden = true
@@ -60,7 +63,12 @@ function websiteCard(site) {
   const edit = document.createElement("button")
   edit.textContent = "Edit settings"
   edit.addEventListener("click", () => openSettings(site))
-  card.append(name, status, details, check, edit)
+  const view = document.createElement("button")
+  view.textContent = "Details"
+  view.setAttribute("aria-expanded", "false")
+  view.setAttribute("aria-controls", "details")
+  view.addEventListener("click", () => showDetails(site, card, view))
+  card.append(name, status, details, check, edit, view)
   return card
 }
 
@@ -72,6 +80,7 @@ export async function loadWebsites() {
   try {
     const sites = await request("/urls")
     if (current !== session) return
+    closeDetails()
     list.replaceChildren(...sites.map(websiteCard))
     result.textContent = sites.length ? "" : "No websites registered."
   } catch (error) {
@@ -109,6 +118,7 @@ settings.addEventListener("submit", async event => {
     const card = websiteCard(site)
     const previous = list.querySelector(`[data-id="${site.id}"]`)
     if (previous) {
+      closeDetails()
       previous.replaceWith(card)
     } else {
       list.append(card)

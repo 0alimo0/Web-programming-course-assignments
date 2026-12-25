@@ -90,3 +90,55 @@ article, #result {
 input:read-only {
   background: #e4e7ec;
 }
+
+article button + button {
+  margin-left: 0.5rem;
+}
+
+#details {
+  padding: 1rem;
+  background: white;
+  border: 1px solid #aeb6c3;
+  margin-top: 1rem;
+}
+
+#selected-url {
+  margin-top: 0;
+  overflow-wrap: anywhere;
+}
+
+#statistics > div {
+  margin-top: 0.75rem;
+  background: #f5f6f8;
+}
+
+.success-bar, .failure-bar {
+  height: 0.75rem;
+  background: #10633c;
+}
+
+.failure-bar {
+  background: #a12121;
+}
+
+@media (min-width: 48rem) {
+  .monitor {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+  }
+
+  #websites {
+    display: contents;
+  }
+
+  article {
+    grid-column: 1;
+  }
+
+  #details {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
