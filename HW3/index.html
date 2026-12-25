@@ -23,7 +23,26 @@
         <button id="switch" type="button">Register</button>
       </form>
       <section id="dashboard" hidden>
-        <button id="logout" type="button">Log out</button>
+        <header>
+          <h2>Websites</h2>
+          <button id="refresh" type="button">Refresh</button>
+          <button id="add" type="button">Add URL</button>
+          <button id="logout" type="button">Log out</button>
+        </header>
+        <form id="settings" hidden>
+          <h3 id="settings-title">Add URL</h3>
+          <label for="url">URL</label>
+          <input id="url" type="url" required pattern="https?://.+" maxlength="2048"
+                 title="Start with http:// or https://">
+          <label for="interval">Interval in seconds (30–300)</label>
+          <input id="interval" type="number" required min="30" max="300" step="1">
+          <label for="threshold">Failure threshold (0–100)</label>
+          <input id="threshold" type="number" required min="0" max="100" step="1">
+          <button type="submit">Save</button>
+          <button id="cancel" type="button">Cancel</button>
+        </form>
+        <p id="result" role="status"></p>
+        <div id="websites"></div>
       </section>
       <p id="message" role="status"></p>
     </main>

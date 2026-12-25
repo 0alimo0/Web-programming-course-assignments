@@ -50,3 +50,43 @@ button:disabled {
   cursor: wait;
   opacity: 0.65;
 }
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+header h2 {
+  margin-right: auto;
+}
+
+article {
+  border-top: 1px solid #aeb6c3;
+  padding: 1rem 0;
+}
+
+article h3 {
+  margin-top: 0;
+}
+
+article, #result {
+  overflow-wrap: anywhere;
+}
+
+.up {
+  color: #10633c;
+}
+
+.down {
+  color: #a12121;
+}
+
+.pending {
+  color: #805500;
+}
+
+input:read-only {
+  background: #e4e7ec;
+}

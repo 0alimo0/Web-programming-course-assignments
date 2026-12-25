@@ -1,5 +1,7 @@
 import { request, setToken } from "./api.js"
 
+import { loadWebsites, clearWebsites } from "./websites.js"
+
 const form = document.querySelector("#auth")
 const dashboard = document.querySelector("#dashboard")
 const title = document.querySelector("#title")
@@ -11,6 +13,7 @@ let registering = false
 
 function showForm(register, feedback = "") {
   registering = register
+  clearWebsites()
   dashboard.hidden = true
   form.hidden = false
   title.textContent = register ? "Register" : "Log in"
@@ -45,6 +48,7 @@ form.addEventListener("submit", async event => {
       form.hidden = true
       dashboard.hidden = false
       message.textContent = ""
+      loadWebsites()
     }
   } catch (error) {
     message.textContent = error.message
